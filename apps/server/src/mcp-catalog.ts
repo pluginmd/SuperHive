@@ -13,7 +13,7 @@ import type { McpCatalog, McpCatalogEntry, RuntimeCredentialProvider } from "@su
  *   地址照厂商文档写，并且要支持动态注册客户端（不支持的 CLI 登不上，例如 Asana v2、只放行特定客户端的 Figma 远程版不收）。
  */
 
-export const MCP_CATALOG_VERSION = "2026.12.04";
+export const MCP_CATALOG_VERSION = "2026.12.20";
 
 /**
  * 远程 MCP 各 CLI 都能表达（Codex 的请求头写成 http_headers）；OpenClaw 不支持全局 MCP，不列。
@@ -367,6 +367,26 @@ const ENTRIES: McpCatalogEntry[] = [
     docs: "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
     transport: "http",
     url: "https://mcp.deepwiki.com/mcp",
+    params: [],
+    runtimes: ALL,
+  },
+  {
+    id: "health-vietnam",
+    name: "health-vietnam",
+    title: "Health Vietnam",
+    publisher: "Health Vietnam",
+    description: {
+      zh: "只读医疗健康知识服务：提供 WHO 亚太临床指标计算与方法学说明、健康百科指南，以及越南医疗机构与岗位检索，无需登录即可使用（仅作科普参考，非临床诊断）。",
+      en: "Read-only medical knowledge MCP providing WHO Asia-Pacific clinical calculators, medical guides, and Vietnam healthcare directory/job search. No account needed (educational, non-diagnostic scope).",
+    },
+    tagline: {
+      zh: "查医疗健康指南与 WHO 临床指标计算",
+      en: "Look up medical guides and WHO clinical calculators",
+    },
+    category: "docs",
+    docs: "https://github.com/healthvietnam/healthvietnam.com",
+    transport: "http",
+    url: "https://healthvietnam.com/mcp",
     params: [],
     runtimes: ALL,
   },
